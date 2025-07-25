@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bjv56jq075m03"]
+
+[ext_resource type="Script" path="res://Scripts/scene_manager.gd" id="1_gsied"]
+[ext_resource type="PackedScene" uid="uid://c4ebsrjfv2gqy" path="res://Scenes/game.tscn" id="1_x7ic1"]
+
+[node name="SceneManager" type="Node2D"]
+script = ExtResource("1_gsied")
+
+[node name="Game" parent="." instance=ExtResource("1_x7ic1")]

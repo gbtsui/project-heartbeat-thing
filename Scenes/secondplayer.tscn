@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://4ov7q32lreis"]
+
+[ext_resource type="Script" path="res://Scripts/partner.gd" id="1_o1h48"]
+[ext_resource type="Texture2D" uid="uid://dmi21qhv1hddp" path="res://Assets/Sprites/Lucy Havens - Transparent.png" id="2_6bwmo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1b5al"]
+size = Vector2(58, 119)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5tfvw"]
+size = Vector2(108, 120)
+
+[node name="Second Player" type="CharacterBody2D"]
+script = ExtResource("1_o1h48")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.061, 0.061)
+texture = ExtResource("2_6bwmo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1b5al")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_5tfvw")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

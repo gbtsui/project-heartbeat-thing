@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://dnmilcn4ug4pw"]
+
+[ext_resource type="Script" path="res://Scripts/explosion.gd" id="1_m8saa"]
+[ext_resource type="Texture2D" uid="uid://bgp2ixm2agftb" path="res://Assets/Sprites/Explosion.png" id="1_wgg6j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_28fxh"]
+radius = 27.074
+
+[node name="Explosion" type="Area2D" groups=["Hazards"]]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_m8saa")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_wgg6j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_28fxh")

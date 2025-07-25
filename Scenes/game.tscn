@@ -1,0 +1,113 @@
+[gd_scene load_steps=12 format=3 uid="uid://c4ebsrjfv2gqy"]
+
+[ext_resource type="Script" path="res://Scripts/game.gd" id="1_bpcfn"]
+[ext_resource type="Texture2D" uid="uid://c853ohw63d5n6" path="res://Assets/Sprites/Conveyer Belt.png" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://clr1r0mokfmk0" path="res://Scenes/sawblade.tscn" id="7_4bjg2"]
+[ext_resource type="Texture2D" uid="uid://b3oxyw5rk1b15" path="res://Assets/Sprites/Nightmares_Ascend_Background_-_Prototype_Demo.jpg" id="8_5fsj8"]
+[ext_resource type="AudioStream" uid="uid://uegdxhy6asrs" path="res://Assets/Audio/Nightmares Ascend - Serenity Equinox Version.mp3" id="9_2o7qm"]
+[ext_resource type="PackedScene" uid="uid://c7xkf2gp4eidl" path="res://Scenes/player.tscn" id="9_bljag"]
+[ext_resource type="PackedScene" uid="uid://fhh3yhk6hlna" path="res://Scenes/grenade.tscn" id="9_valn0"]
+[ext_resource type="Script" path="res://Scripts/NightmaresAscendMusic.gd" id="10_ml8tr"]
+[ext_resource type="Texture2D" uid="uid://dy57dc0tleg4l" path="res://Assets/Sprites/Steel Beam (1).png" id="11_y25er"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f6pwl"]
+size = Vector2(1183, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avg1q"]
+size = Vector2(207, 44)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_bpcfn")
+
+[node name="Rotate" type="Node2D" parent="."]
+position = Vector2(575, 325)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Rotate"]
+position = Vector2(-574, -324)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/StaticBody2D"]
+position = Vector2(573.5, 534)
+scale = Vector2(1.61119, 0.738889)
+texture = ExtResource("2_qxrlw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/StaticBody2D"]
+position = Vector2(573.5, 642)
+shape = SubResource("RectangleShape2D_f6pwl")
+
+[node name="Platform" type="StaticBody2D" parent="Rotate"]
+position = Vector2(-274, 61)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/Platform"]
+scale = Vector2(0.339052, 0.126453)
+texture = ExtResource("11_y25er")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/Platform"]
+shape = SubResource("RectangleShape2D_avg1q")
+
+[node name="Wall" type="StaticBody2D" parent="Rotate"]
+position = Vector2(-569, -14)
+rotation = 1.5708
+scale = Vector2(3, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/Wall"]
+scale = Vector2(0.339052, 0.126453)
+texture = ExtResource("11_y25er")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/Wall"]
+shape = SubResource("RectangleShape2D_avg1q")
+
+[node name="Ceiling" type="StaticBody2D" parent="Rotate"]
+position = Vector2(-2, -314)
+scale = Vector2(5.9, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/Ceiling"]
+scale = Vector2(0.339052, 0.126453)
+texture = ExtResource("11_y25er")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/Ceiling"]
+shape = SubResource("RectangleShape2D_avg1q")
+
+[node name="Wall2" type="StaticBody2D" parent="Rotate"]
+position = Vector2(566, -14)
+rotation = 1.5708
+scale = Vector2(3, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/Wall2"]
+scale = Vector2(0.339052, 0.126453)
+texture = ExtResource("11_y25er")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/Wall2"]
+shape = SubResource("RectangleShape2D_avg1q")
+
+[node name="Platform2" type="StaticBody2D" parent="Rotate"]
+position = Vector2(276, 61)
+
+[node name="Sprite2D" type="Sprite2D" parent="Rotate/Platform2"]
+scale = Vector2(0.339052, 0.126453)
+texture = ExtResource("11_y25er")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rotate/Platform2"]
+shape = SubResource("RectangleShape2D_avg1q")
+
+[node name="NightmaresAscendBackground-PrototypeDemo2" type="Sprite2D" parent="Rotate"]
+z_index = -3
+position = Vector2(-2, 21)
+scale = Vector2(0.95, 0.895)
+texture = ExtResource("8_5fsj8")
+
+[node name="Player" parent="." instance=ExtResource("9_bljag")]
+z_index = 1
+position = Vector2(333, 553)
+scale = Vector2(0.9, 0.9)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(1, 1)
+stream = ExtResource("9_2o7qm")
+script = ExtResource("10_ml8tr")
+audioStart = 5.0
+
+[node name="Sawblade" parent="." instance=ExtResource("7_4bjg2")]
+position = Vector2(1100, 330)
+
+[node name="Grenade" parent="." instance=ExtResource("9_valn0")]
+position = Vector2(80, 75)

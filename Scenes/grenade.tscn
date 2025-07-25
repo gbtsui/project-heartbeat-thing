@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://fhh3yhk6hlna"]
+
+[ext_resource type="Script" path="res://Scripts/grenade.gd" id="1_72ysp"]
+[ext_resource type="Texture2D" uid="uid://n0iew020plfu" path="res://Assets/Sprites/Grenade.png" id="1_eel2h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6u3dq"]
+radius = 6.0
+
+[node name="Grenade" type="Area2D" groups=["Hazards"]]
+position = Vector2(589, 305)
+script = ExtResource("1_72ysp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_eel2h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_6u3dq")

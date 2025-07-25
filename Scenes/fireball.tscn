@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://4wmwsv4y0r56"]
+
+[ext_resource type="Script" path="res://Scripts/fireball.gd" id="1_oim03"]
+[ext_resource type="Texture2D" uid="uid://dnx5fawx88vs4" path="res://Assets/Sprites/fireball-prototype.png" id="2_dysbm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_emgqu"]
+radius = 18.0278
+
+[node name="Fireball" type="Area2D" groups=["Hazards"]]
+script = ExtResource("1_oim03")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-15, 1)
+rotation = 4.71239
+scale = Vector2(0.07, 0.07)
+texture = ExtResource("2_dysbm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_emgqu")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

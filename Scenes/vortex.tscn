@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://4ie5yti3cwm3"]
+
+[ext_resource type="Texture2D" uid="uid://i6fsd080msvc" path="res://Assets/Sprites/vortex-prototype.png" id="1_p48lb"]
+[ext_resource type="Script" path="res://Scripts/vortex.gd" id="1_tun6s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t3iql"]
+radius = 60.0
+
+[node name="Vortex" type="Area2D"]
+position = Vector2(121, 78)
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_tun6s")
+timeDelete = 7.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("1_p48lb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_t3iql")

@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3 uid="uid://c7xkf2gp4eidl"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_80hq1"]
+[ext_resource type="Texture2D" uid="uid://rainlw5q6naa" path="res://Assets/Sprites/Samantha_full_health.png" id="2_e2gfq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7j76r"]
+size = Vector2(72, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vrdnc"]
+size = Vector2(41, 109)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ldf08"]
+size = Vector2(115, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1cgf"]
+size = Vector2(72, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6f0k"]
+size = Vector2(72, 152)
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_80hq1")
+moveSpeed = 50.0
+jumpHeight = 800.0
+dashSpeed = 750.0
+dashTime = 0.1
+playerHealth = 3.0
+maxPlayerHealth = 5.0
+invincibilityCooldown = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-5, 0)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_e2gfq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 1.5)
+shape = SubResource("RectangleShape2D_7j76r")
+
+[node name="Hurtbox" type="Area2D" parent="." groups=["Hazards"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(-1.5, 9.5)
+shape = SubResource("RectangleShape2D_vrdnc")
+
+[node name="AttackHitbox-R" type="Area2D" parent="." groups=["Attacks"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox-R"]
+position = Vector2(17.5, 1.5)
+shape = SubResource("RectangleShape2D_ldf08")
+
+[node name="AttackHitbox-U" type="Area2D" parent="." groups=["Attacks"]]
+visible = false
+position = Vector2(-22, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox-U"]
+position = Vector2(18, 8)
+shape = SubResource("RectangleShape2D_j1cgf")
+
+[node name="AttackHitbox-D" type="Area2D" parent="." groups=["Attacks"]]
+visible = false
+position = Vector2(-22, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox-D"]
+position = Vector2(18, 39)
+shape = SubResource("RectangleShape2D_o6f0k")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_area_2d_area_entered"]
